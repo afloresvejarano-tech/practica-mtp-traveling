@@ -1,0 +1,19 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Traveling - Menu",
+            "request": "launch",
+            "mainClass": "traveling.Main",
+            "console": "integratedTerminal"
+        },
+        {
+            "type": "java",
+            "name": "Traveling - Pruebas",
+            "request": "launch",
+            "mainClass": "traveling.Pruebas",
+            "console": "integratedTerminal"
+        }
+    ]
+}

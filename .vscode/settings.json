@@ -1,0 +1,12 @@
+{
+    "java.project.sourcePaths": ["src"],
+    "java.project.outputPath": "bin",
+    "java.project.referencedLibraries": [],
+    "java.debug.settings.console": "integratedTerminal",
+    "files.encoding": "utf8",
+    "code-runner.saveFileBeforeRun": true,
+    "code-runner.runInTerminal": true,
+    "code-runner.executorMap": {
+        "java": "cmd /c $workspaceRoot\\.vscode\\ejecutar.bat $fileNameWithoutExt"
+    }
+}
