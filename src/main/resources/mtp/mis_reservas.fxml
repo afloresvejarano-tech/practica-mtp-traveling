@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="mtp.controller.MisReservasController"
+            fitToWidth="true" style="-fx-background: #f6f8fb; -fx-background-color: #f6f8fb;">
+    <content>
+        <VBox spacing="8.0" style="-fx-font-family: 'Arial';">
+            <padding><Insets top="16" right="20" bottom="20" left="20"/></padding>
+            <children>
+                <Label text="Reservas" style="-fx-font-weight: bold; -fx-text-fill: #293e56; -fx-font-size: 14;"/>
+                <ListView fx:id="listaReservas" prefHeight="110" onMouseClicked="#reservaSeleccionada" onKeyReleased="#reservaSeleccionada"/>
+
+                <VBox spacing="6" style="-fx-background-color: #eaf0f7; -fx-background-radius: 8; -fx-padding: 14;">
+                    <children>
+                        <Label fx:id="etiquetaEstado" text="Sin reservas" style="-fx-font-size: 20; -fx-font-weight: bold;"/>
+                        <Label fx:id="etiquetaDetalle" text="" wrapText="true" style="-fx-text-fill: #293e56;"/>
+                    </children>
+                </VBox>
+
+                <Label text="Cambiar el estado" style="-fx-font-weight: bold; -fx-text-fill: #293e56; -fx-font-size: 14;"/>
+                <HBox spacing="6">
+                    <children>
+                        <Button text="Confirmar" onAction="#confirmar" HBox.hgrow="ALWAYS" maxWidth="Infinity" prefHeight="36"/>
+                        <Button text="Pagar" onAction="#pagar" HBox.hgrow="ALWAYS" maxWidth="Infinity" prefHeight="36"/>
+                        <Button text="Completar" onAction="#completar" HBox.hgrow="ALWAYS" maxWidth="Infinity" prefHeight="36"/>
+                        <Button text="Cancelar" onAction="#cancelar" HBox.hgrow="ALWAYS" maxWidth="Infinity" prefHeight="36"
+                                style="-fx-text-fill: #b3261e;"/>
+                    </children>
+                </HBox>
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <children>
+                        <CheckBox fx:id="checkEncolar" text="Guardar en cola (no ejecutar ya)" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                        <Button fx:id="botonPendientes" text="Ejecutar pendientes (0)" onAction="#ejecutarPendientes" prefHeight="32"/>
+                    </children>
+                </HBox>
+
+                <Label text="Política de precio" style="-fx-font-weight: bold; -fx-text-fill: #293e56; -fx-font-size: 14;"/>
+                <HBox spacing="8">
+                    <children>
+                        <ComboBox fx:id="selectorPolitica" HBox.hgrow="ALWAYS" maxWidth="Infinity" prefHeight="32"/>
+                        <Button text="Aplicar" onAction="#aplicarPolitica" prefHeight="32" prefWidth="90"/>
+                    </children>
+                </HBox>
+
+                <Label fx:id="etiquetaMensaje" text="" wrapText="true"
+                       style="-fx-text-fill: #1e4d70; -fx-font-weight: bold;"/>
+
+                <Label text="Avisos recibidos (Observer)" style="-fx-font-weight: bold; -fx-text-fill: #293e56; -fx-font-size: 14;"/>
+                <ListView fx:id="listaEventos" prefHeight="100"/>
+
+                <Label text="Historial de operaciones (Command)" style="-fx-font-weight: bold; -fx-text-fill: #293e56; -fx-font-size: 14;"/>
+                <ListView fx:id="listaHistorial" prefHeight="100"/>
+            </children>
+        </VBox>
+    </content>
+</ScrollPane>
