@@ -4,10 +4,11 @@ import java.util.HashMap;
 
 import traveling.dominio.Reserva;
 
+// Singleton: un unico almacen con todas las reservas de la plataforma
 public class GestorReservas {
     private static GestorReservas instancia;
 
-    private HashMap<String, Reserva> reservas = new HashMap<>();
+    private HashMap<String, Reserva> reservas = new HashMap<>();   // id -> reserva
 
     private GestorReservas() {
     }

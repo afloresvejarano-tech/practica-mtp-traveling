@@ -10,6 +10,8 @@ import traveling.dominio.ServicioViaje;
 import traveling.proveedores.externos.ApiHotelesExterna;
 import traveling.proveedores.externos.HabitacionExterna;
 
+// Adapter: traduce nuestra interfaz a la API de hoteles.
+// Esta API usa numeros (int) como identificadores y nosotros usamos texto.
 public class AdaptadorHoteles implements ProveedorServicios {
     private ApiHotelesExterna api;
     private FabricaServicios fabrica = new FabricaServicios();

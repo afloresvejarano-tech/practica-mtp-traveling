@@ -1,5 +1,6 @@
 package traveling.proveedores.externos;
 
+// Simula la API de una aerolinea externa (no la podemos modificar)
 public class ApiAerolineaExterna {
     private int contadorReservas = 0;
 

@@ -7,6 +7,12 @@ import traveling.comandos.ComandoConfirmarReserva;
 import traveling.comandos.ComandoPagarReserva;
 import traveling.plataforma.PlataformaTraveling;
 
+/**
+ * COMMAND - cada botón de la pantalla se convierte en un objeto Comando.
+ * Reutilizamos SIN CAMBIOS los comandos de la fase de patrones (traveling.comandos):
+ * esta clase solo elige cuál crear según el botón pulsado.
+ * El botón no sabe cómo se confirma o cancela una reserva: solo pide un comando.
+ */
 public class SelectorComandos {
 
     public static Comando crear(String operacion, PlataformaTraveling plataforma, String idReserva) {

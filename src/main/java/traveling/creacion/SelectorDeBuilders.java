@@ -1,5 +1,6 @@
 package traveling.creacion;
 
+// Elige el builder adecuado segun el tipo de reserva
 public class SelectorDeBuilders {
 
     public static ReservaBuilder seleccionar(String tipo) {

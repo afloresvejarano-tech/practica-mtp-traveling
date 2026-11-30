@@ -6,6 +6,8 @@ import java.util.List;
 import traveling.dominio.Cliente;
 import traveling.dominio.ServicioViaje;
 
+// Composite: un paquete contiene servicios u otros paquetes.
+// Cada operacion se repite en todos sus componentes.
 public class PaqueteViaje implements ServicioViaje {
     private String nombre;
     private List<ServicioViaje> componentes = new ArrayList<>();

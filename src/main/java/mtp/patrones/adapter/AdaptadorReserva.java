@@ -2,6 +2,11 @@ package mtp.patrones.adapter;
 
 import traveling.dominio.Reserva;
 
+/**
+ * ADAPTER - "Datos de la interfaz <-> objetos Java".
+ * Envuelve una Reserva del núcleo (la clase adaptada, que NO se modifica)
+ * y la ofrece con la interfaz VistaReserva que entiende la pantalla.
+ */
 public class AdaptadorReserva implements VistaReserva {
     private Reserva reserva;
 
@@ -25,6 +30,7 @@ public class AdaptadorReserva implements VistaReserva {
         return reserva.getEstado().getNombre();
     }
 
+    // Traduce el estado del núcleo a un color para la pantalla
     @Override
     public String getColorEstado() {
         String estado = getEstado();
@@ -37,7 +43,7 @@ public class AdaptadorReserva implements VistaReserva {
         } else if (estado.equals("CANCELADA")) {
             return "#b3261e";
         }
-        return "#52677b";
+        return "#52677b";   // CREADA u otros estados futuros
     }
 
     @Override
@@ -53,11 +59,13 @@ public class AdaptadorReserva implements VistaReserva {
         return texto;
     }
 
+    // La lista de JavaFX muestra lo que devuelve toString()
     @Override
     public String toString() {
         return getResumen();
     }
 
+    // Los datos opcionales solo se muestran si se han rellenado
     private String linea(String etiqueta, String valor) {
         if (valor == null) {
             return "";

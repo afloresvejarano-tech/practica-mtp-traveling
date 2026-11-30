@@ -3,6 +3,7 @@ package traveling.proveedores.externos;
 import java.util.ArrayList;
 import java.util.List;
 
+// Simula la API de un proveedor de hoteles (no la podemos modificar)
 public class ApiHotelesExterna {
     private int contadorConfirmaciones = 5000;
 

@@ -9,6 +9,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
+<!-- Pestaña "Mis reservas": lista, estado, botones de operación (Command), cola, eventos (Observer) e historial. -->
 <ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="mtp.controller.MisReservasController"
             fitToWidth="true" style="-fx-background: #f6f8fb; -fx-background-color: #f6f8fb;">

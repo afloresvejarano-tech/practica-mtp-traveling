@@ -15,6 +15,13 @@ import mtp.patrones.mediator.MediadorNuevaReserva;
 import mtp.patrones.mediator.VistaFormulario;
 import mtp.service.TravelingService;
 
+/**
+ * Controlador de la pestaña "Nueva reserva" (nueva_reserva.fxml).
+ * Solo lee y escribe controles:
+ * - cada evento se lo pasa al MEDIADOR, que decide qué hacer con los demás controles;
+ * - el botón Reservar llama al servicio, que ejecuta un COMMAND del núcleo.
+ * No contiene reglas de validación ni cálculos de precio.
+ */
 public class NuevaReservaController implements VistaFormulario {
     @FXML private TextField campoNombre;
     @FXML private TextField campoEmail;
@@ -41,6 +48,8 @@ public class NuevaReservaController implements VistaFormulario {
 
     @FXML
     private void initialize() {
+        // El mediador se crea antes de dar valores a los ComboBox,
+        // porque al cambiar su valor JavaFX ya lanza el evento onAction.
         mediador = new MediadorNuevaReserva(this, servicio);
 
         selectorPolitica.getItems().addAll(servicio.getPoliticas());
@@ -48,6 +57,8 @@ public class NuevaReservaController implements VistaFormulario {
         selectorTipo.getItems().addAll(servicio.getTiposServicio());
         selectorTipo.setValue("VUELO");
     }
+
+    // ---------- Eventos de la pantalla: todos se reenvían al mediador ----------
 
     @FXML
     private void tipoCambiado() {
@@ -64,6 +75,7 @@ public class NuevaReservaController implements VistaFormulario {
         mediador.datosCambiados(leerFormulario());
     }
 
+    // Botón Reservar: el servicio crea un ComandoCrearReserva y lo ejecuta (Command)
     @FXML
     private void reservar() {
         try {
@@ -90,6 +102,7 @@ public class NuevaReservaController implements VistaFormulario {
         mediador.tipoCambiado(selectorTipo.getValue());
     }
 
+    // Copia lo escrito en los controles a un objeto Java normal
     private FormularioReserva leerFormulario() {
         FormularioReserva datos = new FormularioReserva();
         datos.setNombre(campoNombre.getText());
@@ -110,6 +123,8 @@ public class NuevaReservaController implements VistaFormulario {
         datos.setPolitica(selectorPolitica.getValue());
         return datos;
     }
+
+    // ---------- VistaFormulario: lo que el mediador puede pedir a la pantalla ----------
 
     @Override
     public void mostrarServicios(List<String> servicios) {

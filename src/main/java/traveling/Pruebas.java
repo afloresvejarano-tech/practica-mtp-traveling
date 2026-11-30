@@ -27,6 +27,7 @@ import traveling.precios.PrecioPromocional;
 import traveling.proveedores.AdaptadorHoteles;
 import traveling.proveedores.externos.ApiHotelesExterna;
 
+// Pruebas sencillas: cada una muestra OK o FALLO
 public class Pruebas {
     private static int correctas = 0;
     private static int fallidas = 0;

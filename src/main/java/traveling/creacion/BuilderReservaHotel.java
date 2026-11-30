@@ -12,6 +12,7 @@ public class BuilderReservaHotel extends BuilderReservaBase {
         reserva.setPreferencias("Habitacion: " + preferencias);
     }
 
+    // En un hotel no se reserva equipaje
     @Override
     public void ponerEquipaje(String equipaje) {
         System.out.println("El equipaje no aplica a reservas de hotel");

@@ -10,6 +10,7 @@ import traveling.dominio.ServicioBase;
 import traveling.dominio.ServicioViaje;
 import traveling.proveedores.externos.ApiCochesExterna;
 
+// Adapter: traduce nuestra interfaz a la API de coches (que devuelve un HashMap)
 public class AdaptadorCoches implements ProveedorServicios {
     private ApiCochesExterna api;
     private FabricaServicios fabrica = new FabricaServicios();

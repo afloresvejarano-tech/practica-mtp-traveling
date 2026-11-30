@@ -4,8 +4,9 @@ import java.util.HashMap;
 
 import traveling.dominio.Reserva;
 
+// Cuenta cuantas veces ocurre cada evento
 public class SistemaEstadisticas implements ObservadorReserva {
-    private HashMap<String, Integer> contador = new HashMap<>();
+    private HashMap<String, Integer> contador = new HashMap<>();   // evento -> veces
 
     @Override
     public void actualizar(Reserva reserva, String evento) {

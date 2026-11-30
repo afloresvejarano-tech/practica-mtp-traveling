@@ -2,10 +2,12 @@ package traveling.dominio;
 
 import traveling.proveedores.ProveedorServicios;
 
+// Clase abstracta con lo comun de Vuelo, Hotel y CocheAlquiler (las hojas del Composite)
 public abstract class ServicioBase implements ServicioViaje {
     protected String destino;
     protected double precio;
 
+    // Proveedor externo del que viene el servicio (null si es propio)
     private ProveedorServicios proveedor;
     private String referenciaProveedor;
     private String localizador;

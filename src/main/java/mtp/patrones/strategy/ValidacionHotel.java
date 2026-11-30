@@ -2,6 +2,7 @@ package mtp.patrones.strategy;
 
 import mtp.modelo.FormularioReserva;
 
+/** Hotel: fechas de entrada y salida y tipo de habitación obligatorios. */
 public class ValidacionHotel extends ValidacionBase {
 
     @Override

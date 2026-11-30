@@ -5,8 +5,9 @@ import java.util.HashMap;
 import traveling.dominio.Cliente;
 import traveling.dominio.Reserva;
 
+// Cuando una reserva se confirma, el cliente gana 1 punto por cada 10 EUR
 public class SistemaFidelizacion implements ObservadorReserva {
-    private HashMap<String, Integer> puntos = new HashMap<>();
+    private HashMap<String, Integer> puntos = new HashMap<>();   // dni -> puntos
 
     @Override
     public void actualizar(Reserva reserva, String evento) {

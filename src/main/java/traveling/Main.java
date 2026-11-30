@@ -105,6 +105,7 @@ public class Main {
         System.out.println("=============================================");
     }
 
+
     private static void buscarServicios() {
         String tipo = elegirTipo();
         String destino = leerTexto("Destino: ");
@@ -112,12 +113,14 @@ public class Main {
         mostrarLista(servicios);
     }
 
+
     private static void reservarServicio() {
         String tipo = elegirTipo();
         ServicioViaje servicio = elegirServicio(tipo);
         ReservaBuilder builder = SelectorDeBuilders.seleccionar(tipo);
         crearReserva(builder, servicio);
     }
+
 
     private static void reservarPaquete() {
         PaqueteViaje paquete = crearPaquete(leerTexto("Nombre del paquete: "));
@@ -148,12 +151,14 @@ public class Main {
         return paquete;
     }
 
+
     private static void consultarReserva() {
         Reserva reserva = elegirReserva();
         if (reserva != null) {
             plataforma.consultarReserva(reserva.getId());
         }
     }
+
 
     private static void gestionarReserva() {
         Reserva reserva = elegirReserva();
@@ -187,6 +192,7 @@ public class Main {
         }
     }
 
+
     private static void cambiarPolitica() {
         Reserva reserva = elegirReserva();
         if (reserva == null) {
@@ -206,6 +212,7 @@ public class Main {
         }
     }
 
+
     private static void ejecutarCola() {
         if (gestorComandos.getNumeroPendientes() == 0) {
             System.out.println("No hay operaciones en cola.");
@@ -219,6 +226,7 @@ public class Main {
         estadisticas.mostrarResumen();
         System.out.println("Tus puntos de fidelizacion: " + fidelizacion.getPuntos(cliente));
     }
+
 
     private static String elegirTipo() {
         System.out.println("1. Vuelo   2. Hotel   3. Coche");

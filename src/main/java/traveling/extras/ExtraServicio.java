@@ -3,6 +3,8 @@ package traveling.extras;
 import traveling.dominio.Cliente;
 import traveling.dominio.ServicioViaje;
 
+// Decorator: un extra envuelve a otro ServicioViaje y le suma su precio.
+// Todo lo demas lo delega en el servicio envuelto.
 public abstract class ExtraServicio implements ServicioViaje {
     protected ServicioViaje servicio;
 

@@ -9,6 +9,9 @@ import traveling.eventos.ObservadorReserva;
 import traveling.precios.PoliticaPrecio;
 import traveling.precios.PrecioEstandar;
 
+// Reserva: se construye paso a paso con un Builder.
+// Delega en su estado (State), en su politica de precio (Strategy)
+// y avisa a sus observadores cuando cambia (Observer).
 public class Reserva {
     private static int contador = 0;
 
@@ -64,6 +67,8 @@ public class Reserva {
 
     public void setInformacionPago(String informacionPago) { this.informacionPago = informacionPago; }
 
+    // ---------- Strategy ----------
+
     public void setPoliticaPrecio(PoliticaPrecio politicaPrecio) {
         this.politicaPrecio = politicaPrecio;
     }
@@ -75,6 +80,8 @@ public class Reserva {
     public double getPrecioFinal() {
         return politicaPrecio.calcularPrecio(getPrecioBase());
     }
+
+    // ---------- State ----------
 
     public boolean confirmar() {
         return estado.confirmar(this);
@@ -96,10 +103,13 @@ public class Reserva {
         return estado;
     }
 
+    // Los estados llaman a este metodo para cambiar al siguiente
     public void setEstado(EstadoReserva nuevoEstado) {
         this.estado = nuevoEstado;
         notificar(nuevoEstado.getNombre());
     }
+
+    // ---------- Observer ----------
 
     public void suscribir(ObservadorReserva observador) {
         observadores.add(observador);
@@ -131,6 +141,7 @@ public class Reserva {
         System.out.println("  Precio final: " + getPrecioFinal() + " EUR");
     }
 
+    // Los datos opcionales solo se muestran si se han rellenado
     private void mostrarDato(String etiqueta, String valor) {
         if (valor != null) {
             System.out.println("  " + etiqueta + valor);

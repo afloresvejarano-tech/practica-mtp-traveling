@@ -2,6 +2,11 @@ package mtp.patrones.strategy;
 
 import mtp.modelo.FormularioReserva;
 
+/**
+ * Comprobaciones comunes a todas las políticas (datos del cliente y servicio elegido).
+ * Cada política concreta solo escribe sus reglas propias en validarEspecifico().
+ * (La misma idea que EstadoBase en el núcleo: lo común en una clase abstracta.)
+ */
 public abstract class ValidacionBase implements EstrategiaValidacion {
 
     @Override

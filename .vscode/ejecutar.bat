@@ -1,4 +1,7 @@
 @echo off
+REM Compila el nucleo de la fase de patrones y ejecuta la clase indicada (Main o Pruebas).
+REM Lo usa el boton de Code Runner. Uso: ejecutar.bat Main
+REM La interfaz grafica (paquete mtp) se ejecuta con Maven: mvn clean javafx:run
 cd /d "%~dp0.."
 if not exist bin mkdir bin
 dir /s /b src\main\java\traveling\*.java > fuentes.txt

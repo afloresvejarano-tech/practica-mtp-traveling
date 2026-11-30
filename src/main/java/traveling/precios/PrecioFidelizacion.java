@@ -1,5 +1,6 @@
 package traveling.precios;
 
+// 10% de descuento para clientes habituales
 public class PrecioFidelizacion implements PoliticaPrecio {
 
     @Override

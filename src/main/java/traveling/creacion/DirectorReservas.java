@@ -3,6 +3,7 @@ package traveling.creacion;
 import traveling.dominio.Cliente;
 import traveling.dominio.ServicioViaje;
 
+// Director del Builder: conoce el orden de los pasos de las reservas tipicas
 public class DirectorReservas {
     private ReservaBuilder builder;
 

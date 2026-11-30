@@ -1,5 +1,6 @@
 package traveling.proveedores.externos;
 
+// Clase de datos propia del proveedor de hoteles
 public class HabitacionExterna {
     private int roomId;
     private String hotelName;

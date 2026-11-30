@@ -1,12 +1,18 @@
 package mtp.modelo;
 
+/**
+ * Datos tal y como los escribe el usuario en la pantalla "Nueva reserva".
+ * Solo guarda textos y casillas: no sabe nada de JavaFX ni del núcleo.
+ * El controlador lo rellena leyendo los controles y se lo pasa al mediador,
+ * a las estrategias de validación y al servicio.
+ */
 public class FormularioReserva {
     private String nombre = "";
     private String email = "";
     private String dni = "";
     private String tipo = "VUELO";
     private String destino = "";
-    private int servicioElegido = -1;
+    private int servicioElegido = -1;   // posición en la lista de resultados (-1 = ninguno)
     private String fechaInicio = "";
     private String fechaFin = "";
     private String preferencias = "";

@@ -8,6 +8,15 @@ import mtp.patrones.strategy.EstrategiaValidacion;
 import mtp.patrones.strategy.SelectorValidacion;
 import mtp.service.TravelingService;
 
+/**
+ * Mediador concreto de la pantalla "Nueva reserva". Reglas de coordinación:
+ * - Al cambiar el tipo de servicio: se vacía la lista de resultados, se activa o
+ *   desactiva el equipaje, cambian las ayudas de los campos y la política de validación.
+ * - Al buscar: se rellena la lista de servicios.
+ * - Al cambiar cualquier dato: se valida con la Strategy del tipo actual, se recalcula
+ *   el precio y se activa el botón Reservar solo si todo es correcto.
+ * - Al reservar: se vacía la lista y se desactiva Reservar hasta la próxima búsqueda.
+ */
 public class MediadorNuevaReserva implements MediadorFormulario {
     private VistaFormulario vista;
     private TravelingService servicio;
@@ -21,6 +30,7 @@ public class MediadorNuevaReserva implements MediadorFormulario {
 
     @Override
     public void tipoCambiado(String tipo) {
+        // Strategy: la política de validación cambia en tiempo de ejecución
         validacion = SelectorValidacion.seleccionar(tipo);
 
         if (tipo.equals("VUELO")) {
@@ -30,8 +40,9 @@ public class MediadorNuevaReserva implements MediadorFormulario {
         } else {
             vista.cambiarAyudas("Vehículo (automático, GPS...)", "Fecha de recogida", "Fecha de devolución");
         }
-        vista.activarEquipaje(!tipo.equals("HOTEL"));
+        vista.activarEquipaje(!tipo.equals("HOTEL"));   // en un hotel no hay equipaje
 
+        // Los resultados de otro tipo ya no valen
         vista.mostrarServicios(new ArrayList<String>());
         vista.mostrarPrecio("—");
         vista.activarReservar(false);

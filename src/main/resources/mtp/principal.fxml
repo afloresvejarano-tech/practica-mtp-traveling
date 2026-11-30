@@ -5,6 +5,7 @@
 <?import javafx.scene.control.TabPane?>
 <?import javafx.scene.layout.VBox?>
 
+<!-- Ventana principal: cabecera y dos pestañas. Cada pestaña incluye su propio FXML con su controlador. -->
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
       prefWidth="440.0" prefHeight="800.0"
       style="-fx-background-color: #f6f8fb; -fx-font-family: 'Arial';">

@@ -1,5 +1,6 @@
 package traveling.precios;
 
+// Descuento que se indica al crear la promocion
 public class PrecioPromocional implements PoliticaPrecio {
     private double descuento;
 

@@ -4,6 +4,7 @@ import traveling.dominio.Cliente;
 import traveling.dominio.Reserva;
 import traveling.dominio.ServicioViaje;
 
+// Pasos comunes a todos los builders, para no repetirlos en cada uno
 public abstract class BuilderReservaBase implements ReservaBuilder {
     protected Reserva reserva;
 

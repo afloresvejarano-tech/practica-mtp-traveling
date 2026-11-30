@@ -2,6 +2,7 @@ package traveling.eventos;
 
 import traveling.dominio.Reserva;
 
+// Avisa al cliente de cada cambio (simulamos el email con un mensaje)
 public class ServicioNotificaciones implements ObservadorReserva {
 
     @Override

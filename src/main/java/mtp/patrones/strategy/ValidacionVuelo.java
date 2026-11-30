@@ -2,6 +2,7 @@ package mtp.patrones.strategy;
 
 import mtp.modelo.FormularioReserva;
 
+/** Vuelo: basta con la fecha de ida (la vuelta es opcional). */
 public class ValidacionVuelo extends ValidacionBase {
 
     @Override

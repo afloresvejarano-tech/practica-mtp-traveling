@@ -10,8 +10,10 @@ import traveling.eventos.ObservadorReserva;
 import traveling.precios.PoliticaPrecio;
 import traveling.proveedores.ProveedorServicios;
 
+// Facade: punto de entrada unico a las operaciones de Traveling.
+// Por dentro coordina proveedores, reservas, observadores, estados y precios.
 public class PlataformaTraveling {
-    private HashMap<String, ProveedorServicios> proveedores = new HashMap<>();
+    private HashMap<String, ProveedorServicios> proveedores = new HashMap<>();   // tipo -> proveedor
     private List<ObservadorReserva> observadores = new ArrayList<>();
     private GestorReservas gestor = GestorReservas.getInstancia();
 
@@ -19,6 +21,7 @@ public class PlataformaTraveling {
         proveedores.put(tipo, proveedor);
     }
 
+    // Estos observadores se suscriben a todas las reservas nuevas
     public void registrarObservador(ObservadorReserva observador) {
         observadores.add(observador);
     }
@@ -53,6 +56,7 @@ public class PlataformaTraveling {
         return gestor.buscar(id).completar();
     }
 
+    // Si el estado permite cancelar, tambien se cancelan los servicios en los proveedores
     public boolean cancelarReserva(String id) {
         Reserva reserva = gestor.buscar(id);
         boolean cancelada = reserva.cancelar();

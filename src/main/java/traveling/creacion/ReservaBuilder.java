@@ -4,6 +4,7 @@ import traveling.dominio.Cliente;
 import traveling.dominio.Reserva;
 import traveling.dominio.ServicioViaje;
 
+// Builder: pasos para construir una reserva sin un constructor con muchos parametros
 public interface ReservaBuilder {
     void crearReserva();
     void ponerCliente(Cliente cliente);

@@ -3,6 +3,8 @@ package traveling.comandos;
 import java.util.ArrayList;
 import java.util.List;
 
+// Ejecuta comandos al momento o los guarda en una cola para ejecutarlos despues.
+// Apunta en un historial todo lo que se ha ejecutado.
 public class GestorComandos {
     private List<Comando> cola = new ArrayList<>();
     private List<String> historial = new ArrayList<>();

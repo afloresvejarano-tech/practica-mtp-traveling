@@ -2,6 +2,7 @@ package mtp.patrones.strategy;
 
 import mtp.modelo.FormularioReserva;
 
+/** Coche: fechas de recogida y devolución y DNI del conductor obligatorios. */
 public class ValidacionCoche extends ValidacionBase {
 
     @Override

@@ -9,6 +9,7 @@ import traveling.dominio.ServicioBase;
 import traveling.dominio.ServicioViaje;
 import traveling.proveedores.externos.ApiAerolineaExterna;
 
+// Adapter: traduce nuestra interfaz a la API de la aerolinea
 public class AdaptadorAerolinea implements ProveedorServicios {
     private ApiAerolineaExterna api;
     private FabricaServicios fabrica = new FabricaServicios();

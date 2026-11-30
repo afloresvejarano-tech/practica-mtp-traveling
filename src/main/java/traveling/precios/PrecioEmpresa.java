@@ -1,5 +1,6 @@
 package traveling.precios;
 
+// 15% de descuento para empresas
 public class PrecioEmpresa implements PoliticaPrecio {
 
     @Override

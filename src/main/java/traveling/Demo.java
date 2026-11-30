@@ -34,6 +34,8 @@ import traveling.proveedores.externos.ApiAerolineaExterna;
 import traveling.proveedores.externos.ApiCochesExterna;
 import traveling.proveedores.externos.ApiHotelesExterna;
 
+// Demostracion completa y automatica de todos los patrones (opcion 9 del menu).
+// Usa su propia plataforma para no mezclarse con las reservas del menu.
 public class Demo {
 
     private static PlataformaTraveling plataforma;
@@ -66,11 +68,13 @@ public class Demo {
         System.out.println("Puntos de Carlos: " + fidelizacion.getPuntos(carlos));
     }
 
+    // Un caso de uso por tipo de servicio: buscar, crear, consultar y cancelar
     private static void faseCreacion(Cliente cliente) {
         titulo("1. CREACION - Reserva de VUELO");
         List<ServicioViaje> vuelos = plataforma.buscarServicios("VUELO", "Roma");
         mostrarLista(vuelos);
 
+        // Builder paso a paso
         ReservaBuilder builderVuelo = SelectorDeBuilders.seleccionar("VUELO");
         builderVuelo.crearReserva();
         builderVuelo.ponerCliente(cliente);
@@ -147,6 +151,7 @@ public class Demo {
 
         inglaterra.mostrar("");
 
+        // Se usan igual un servicio suelto y un paquete
         List<ServicioViaje> lista = new ArrayList<>();
         lista.add(vuelo);
         lista.add(inglaterra);

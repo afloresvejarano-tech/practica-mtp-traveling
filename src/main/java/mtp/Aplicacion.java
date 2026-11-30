@@ -6,6 +6,11 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+/**
+ * Arranca JavaFX, carga la ventana diseñada en Scene Builder y la muestra.
+ * principal.fxml contiene dos pestañas que incluyen nueva_reserva.fxml y mis_reservas.fxml.
+ * La ventana tiene formato vertical, como la pantalla de un móvil.
+ */
 public class Aplicacion extends Application {
     @Override
     public void start(Stage ventana) throws Exception {
